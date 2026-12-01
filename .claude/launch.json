@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "panel-dene",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["scripts/panel.mjs", "dene"],
+      "port": 3199
+    },
+    {
+      "name": "panel",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["scripts/panel.mjs", "calistir"],
+      "port": 3100
+    }
+  ]
+}

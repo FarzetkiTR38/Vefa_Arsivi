@@ -12,9 +12,9 @@
     "lint": "eslint . --max-warnings 0",
     "typecheck": "tsc -p tsconfig.json",
     "test": "vitest run",
-    "check:ts": "prettier --check . && eslint . --max-warnings 0 && tsc -p tsconfig.json && vitest run",
+    "check:ts": "prettier --check . && eslint . --max-warnings 0 && tsc -p tsconfig.json && tsc -p apps/panel/tsconfig.json --noEmit && vitest run",
     "check:py": "node scripts/check-py.mjs",
-    "check": "prettier --check . && eslint . --max-warnings 0 && tsc -p tsconfig.json && vitest run && node scripts/check-py.mjs",
+    "check": "prettier --check . && eslint . --max-warnings 0 && tsc -p tsconfig.json && tsc -p apps/panel/tsconfig.json --noEmit && vitest run && node scripts/check-py.mjs",
     "sizinti": "node scripts/sizinti-tara.mjs --hepsi",
     "prepare": "git config core.hooksPath .githooks",
     "kur": "node scripts/kur.mjs",
@@ -28,7 +28,10 @@
     "restore": "node scripts/yedek.mjs geri-yukle",
     "db:kaynak": "node packages/db/src/komut.ts kaynak",
     "gunluk": "node scripts/gunluk.mjs",
-    "db:eslestir": "node packages/db/src/komut.ts eslestir"
+    "db:eslestir": "node packages/db/src/komut.ts eslestir",
+    "panel:derle": "node scripts/panel.mjs derle",
+    "panel": "node scripts/panel.mjs calistir",
+    "db:olay": "node packages/db/src/komut.ts olay"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

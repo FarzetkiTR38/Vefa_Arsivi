@@ -23,12 +23,12 @@ Her görev yaklaşık tek oturumluktur. `[ ]` yapılacak · `[x]` bitti · `[~]`
 
 ## Faz 2 — Eşleştirme ve onay paneli
 - [x] **2.1 Eşleştirici.** Skor + gerekçe, kaynaklar arası adaylar. *Bitti:* elle etiketli uydurma sette yanlış "çok güçlü" = 0.
-- [ ] **2.2 Panel iskeleti.** Yalnız 127.0.0.1, parola, denetim kaydı. *Bitti:* ağdaki başka cihazdan açılmıyor.
-- [ ] **2.3 Onay kuyruğu.** Yan yana kaynaklar, klavyeyle kabul/ret/düzelt, geri al. *Bitti:* bir kayıt ≤ 20 sn'de onaylanabiliyor.
-- [ ] **2.4 Birleştirme ekranı.** Aday, farklar, birleştir/ayır. *Bitti:* birleştir → geri al kayıpsız.
-- [ ] **2.5 Olay ve yer editörü.** Aynı gün + yer için olay önerisi. *Bitti:* öneri onaylanınca kişiler olaya bağlanıyor.
-- [ ] **2.6 Medya ekranı.** Sürükle-bırak, hak kaydı, 10 yıl hesabı, EXIF temizliği. *Bitti:* hak kaydı olmadan kaydedilemiyor.
-- [ ] **2.7 Sağlık panosu.** Kaynak/yıl/kurum kapsamı, eksikler, çelişkiler, kıyas farkı. *Bitti:* sayılar SQL ile aynı.
+- [x] **2.2 Panel iskeleti.** Yalnız 127.0.0.1, parola, denetim kaydı. *Bitti:* ağdaki başka cihazdan açılmıyor.
+- [x] **2.3 Onay kuyruğu.** Yan yana kaynaklar, klavyeyle kabul/ret/düzelt, geri al. *Bitti:* bir kayıt ≤ 20 sn'de onaylanabiliyor.
+- [x] **2.4 Birleştirme ekranı.** Aday, farklar, birleştir/ayır. *Bitti:* birleştir → geri al kayıpsız.
+- [x] **2.5 Olay ve yer editörü.** Aynı gün + yer için olay önerisi. *Bitti:* öneri onaylanınca kişiler olaya bağlanıyor.
+- [x] **2.6 Medya ekranı.** Sürükle-bırak, hak kaydı, 10 yıl hesabı, EXIF temizliği. *Bitti:* hak kaydı olmadan kaydedilemiyor.
+- [x] **2.7 Sağlık panosu.** Kaynak/yıl/kurum kapsamı, eksikler, çelişkiler, kıyas farkı. *Bitti:* sayılar SQL ile aynı.
 - [ ] 👤 **2.8** İlk 100 profili onayla; panelde takıldığın yerleri not et.
 - [ ] **2.9** Notlara göre hızlandırma.
 

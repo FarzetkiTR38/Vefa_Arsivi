@@ -1,5 +1,6 @@
 import { eslestir } from "./eslestir.ts";
 import { gocEt, sifirla } from "./goc.ts";
+import { olayOner } from "./olay.ts";
 import { TEST_DB, baglan, baglantiAyari } from "./ortam.ts";
 import { uydurmaVeri } from "./tohum.ts";
 
@@ -14,6 +15,9 @@ switch (komut) {
     await sifirla(TEST_DB);
     await baglan(baglantiAyari(TEST_DB), uydurmaVeri);
     console.log(`${TEST_DB} sıfırdan kuruldu ve uydurma veriyle dolduruldu.`);
+    break;
+  case "olay":
+    console.log(`yeni_oneri=${String(await baglan(baglantiAyari(), olayOner))}`);
     break;
   case "eslestir": {
     const r = await baglan(baglantiAyari(), eslestir);

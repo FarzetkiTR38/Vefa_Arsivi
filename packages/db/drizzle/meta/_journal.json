@@ -15,6 +15,13 @@
       "when": 1796085176507,
       "tag": "0001_kurallar",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796097626363,
+      "tag": "0002_olay_karar",
+      "breakpoints": true
     }
   ]
 }

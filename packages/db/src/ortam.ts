@@ -1,8 +1,9 @@
 import { existsSync } from "node:fs";
+import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import pg from "pg";
 
-const envYolu = fileURLToPath(new URL("../../../.env", import.meta.url));
+const envYolu = join(dirname(fileURLToPath(import.meta.url)), "../../../.env");
 if (existsSync(envYolu)) process.loadEnvFile(envYolu);
 
 function gerekli(ad: string): string {

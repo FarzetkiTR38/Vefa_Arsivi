@@ -25,6 +25,15 @@ Kullanıcı 1 Aralık 2026'da bu döngü için yetki verdi: her değişikliği *
 
 👤 işleri yapma, onun adına karar verme, bunun için durma: [`_docs/SENIN_YAPACAKLARIN.md`](../../../_docs/SENIN_YAPACAKLARIN.md) dosyasına **adım adım, kopyala-yapıştır düzeyinde** ekle ve engelsiz işe geç. Proje bitince bu dosyayı kullanıcıya sun.
 
+## Devredilen onaylar
+
+Kullanıcı 1 Aralık 2026'da onay gerektiren işleri Claude'a devretti: kayıt, birleştirme, fotoğraf (2.8) ve tasarım (4.4). Koşulları:
+
+- Denetim kaydına `claude` yazılır; hiçbir zaman kullanıcının kimliği (`sahip`) kullanılmaz.
+- Yalnız kaynakta açıkça yazan, kuralla doğrulanabilen onaylanır. Tereddütlü olan bekler.
+- Herkese açık paket yalnız `sahip` onaylı kayıtları içerir; `claude` onayı yerel pakette geçerlidir.
+- MSB kaynaklı kayıtlar Claude tarafından okunmaz ve onaylanmaz.
+
 ## Yetkinin kapsamadıkları
 
 Bunlar "tam yetki" ile de açılmaz; listeye yazılır:
@@ -33,6 +42,5 @@ Bunlar "tam yetki" ile de açılmaz; listeye yazılır:
 - herkese açık yayın (barındırma, alan adı, Play Store), hesap açma, ödeme
 - kurumlara/kişilere başvuru, e-posta, mesaj gönderme
 - msb.gov.tr'ye erişim, robots.txt'in yasakladığı yollar, CAPTCHA/WAF aşma
-- kayıt onayı: hiçbir şehit kaydını, birleştirmeyi, fotoğrafı kullanıcı yerine onaylama
 - gerçek veriyi silme (`data/`, dolu veritabanı); `db:reset` yalnız test veritabanında
 - `CLAUDE.md`'deki aşılmaz kurallar

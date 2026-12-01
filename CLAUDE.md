@@ -11,7 +11,7 @@ Kullanıcı "devam et" dediğinde ya da görev istediğinde **`devam` skill'ini*
 ## Aşılmaz kurallar
 
 1. **Kaynaksız bilgi yazılmaz.** Boşsa boş kalır; tahmin, LLM bilgisi, "muhtemelen" yok.
-2. **İnsan onayı olmadan hiçbir şey yayınlanmaz**; birleştirme kararı da dahil.
+2. **İnsan onayı olmadan hiçbir şey herkese açık yayınlanmaz**; birleştirme kararı da dahil. Devredilen `claude` onayı yalnız yerel pakette geçerlidir.
 3. **Depo herkese açık.** `data/`, fotoğraf, dump, ham HTML, gerçek kişi içeren fixture, `.env` git'e girmez. Testlerde uydurma isim kullanılır (`Örnek KİŞİ`).
 4. **msb.gov.tr'ye Claude erişmez** (robots.txt Claude'u adıyla yasaklıyor). Adaptörü Claude yazar, kullanıcı çalıştırır. MSB içeriği hiçbir LLM'e verilmez, ham çıktısı sohbete yapıştırılmaz.
 5. Botlar robots.txt'e uyar, kimliğini açıkça söyler, kaynak başına en fazla 1 istek / 3 sn. CAPTCHA/WAF aşılmaz.
@@ -35,4 +35,5 @@ Windows 10, Node 24, Python 3.12, uv, Docker (elle açılır). Her şey **locald
 - İnternet yavaş (ilk kurulum dakikalar sürer): kurulumları arka planda çalıştır, kopyasını başlatma.
 - Bash aracı `set -e`yi dikkate almaz ve çift ters eğik çizgiyi teke indirir: adımların çıkış kodunu yazdır, kod dosyalarını Write/Edit ile değiştir.
 - `corepack pnpm check:db` (Docker açık olmalı) · `db:goc` · `db:eslestir` · `backup`. `db:reset` yalnız `vefa_test`.
+- Panel: `corepack pnpm panel:derle` → `corepack pnpm panel` (127.0.0.1:3100). Uydurma veriyle: `node scripts/panel.mjs dene` (3199). Claude gerçek panelden onay vermez; orada her karar `sahip` yazılır.
 - Bash'e çok uzun komut/heredoc verme (kesiliyor); dosyaları Write ile yaz.

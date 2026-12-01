@@ -111,6 +111,8 @@ export async function uydurmaVeri(c: ClientBase): Promise<{ kisiler: string[]; i
       ["soyad", "KİŞİ"],
       ["baba_adi", "Uydurma"],
       ["sehadet_tarihi", { deger: "2001-02-03", hassasiyet: "gun", tur: "sehadet" }],
+      ["kurum", "jgk"],
+      ["sehadet_yeri", "Uydurma Yer"],
     ];
     for (const [alan, deger] of alanlar) {
       iddialar.push(

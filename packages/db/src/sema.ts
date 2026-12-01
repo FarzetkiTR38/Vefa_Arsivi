@@ -264,6 +264,7 @@ export const event = pgTable(
     title: text().notNull(),
     summary: text(),
     status: karar().notNull().default("bekliyor"),
+    decidedBy: text("decided_by"),
     createdAt: simdi("created_at"),
   },
   (t) => [check("event_tarih", sql`(${t.dateValue} is null) = (${t.datePrecision} is null)`)],
