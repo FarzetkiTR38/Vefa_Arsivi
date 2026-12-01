@@ -1,5 +1,9 @@
 import { defineConfig } from "vitest/config";
 
 export default defineConfig({
-  test: { include: ["packages/*/src/**/*.test.ts", "scripts/**/*.test.mjs"], passWithNoTests: false },
+  test: {
+    exclude: ["**/node_modules/**", "**/*.db.test.ts"],
+    include: ["packages/*/src/**/*.test.ts", "scripts/**/*.test.mjs"],
+    passWithNoTests: false,
+  },
 });

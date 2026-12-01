@@ -1,9 +1,10 @@
 # Durum
 
-**Güncelleme:** 1 Aralık 2026 · **Aşama:** Faz 0 · **Sıradaki:** 0.3 (Docker gerekir; kapalıysa 0.4)
+**Güncelleme:** 1 Aralık 2026 · **Aşama:** Faz 0 · **Sıradaki:** 1.2–1.4 gerçek toplama, sonra 0.5 yedek
 
 ## Yapılanlar
 - GPT belgesi okundu, kaynaklar ve benzer projeler ölçüldü, plan yazıldı.
+- **0.3, 1.1, 1.9 bitti:** şema + DB kuralları (mutasyon 11/11), ağ katmanı, boru hattı, SGK/JGK/EGM adaptörleri (provaları geçti), başvuru taslakları.
 - **0.4 bitti:** `packages/core` — Türkçe metin, hassasiyetli tarih, 81 il, kurum, rütbe; mutasyonla sınandı.
 - **0.5a:** sızıntı taraması commit/push kancası olarak kurulu (yedek kısmı bekliyor).
 - **0.1 bitti:** pnpm workspace + `packages/core`, uv projesi `services/collector`. `corepack pnpm check` ve `uv run pytest` yeşil; biçim, lint, tip ve test denetimlerinin bozuk kodda kırıldığı denendi..
@@ -15,10 +16,9 @@
 - Onay: başta yalnız proje sahibi.
 
 ## Bekleyen 👤 işler
-- 0.2 Docker Desktop'ı aç (1 Aralık'ta kapalı görünüyordu).
 - 1.10 Başvurular (1.9 sonrası) — uzun sürer, erken gönderilmeli.
 
 ## Bilinen engeller
 - `pnpm` PATH'te yok → `corepack pnpm`. TypeScript 7 yerine 6.0.3 (typescript-eslint uyumu).
 - Planlama oturumunda WebSearch/WebFetch çalışmadı; araştırma tarayıcı ve curl ile yapıldı.
-- App Store, EGM alt birimleri ve EGM toplam kayıt sayısı ölçülmedi.
+- App Store bakılmadı. EGM çevrimiçi listesi yalnız 413 kayıt: polis için ek kaynak (başvuru, valilik) gerekiyor.

@@ -2,5 +2,6 @@ data/
 pnpm-lock.yaml
 **/.venv/
 **/uv.lock
+packages/db/drizzle/
 # Belgeler elle biçimlendirilir (tablolar, şemalar)
 *.md

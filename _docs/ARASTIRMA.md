@@ -29,10 +29,12 @@ Kıyas noktası sehitlerimiz.org.tr yıl sayfaları (bizim kaynağımız **deği
 
 | Kaynak | Erişim | Ne veriyor | Sorun / karar |
 |---|---|---|---|
-| **EGM** `egm.gov.tr/sehitlerimiz` | Açık HTML, 6'şar "daha fazla" | Ad, unvan, tarih, foto; detayda kısa taziye metni (birim/il/olay) | Yıl filtresi 2010+. Liste tarihi **duyuru tarihi olabilir**, şehadet tarihi sayılmaz. `robots.txt`: `/kurumlar` (foto) yasak |
-| EGM Özel Harekât / İstihbarat / Havacılık | ? | Ayrı listeler | Görev 1.4'te ölçülecek |
+| **EGM** `egm.gov.tr/sehitlerimiz` | Açık HTML, 6'şar "daha fazla" | **413 kayıt** (137'sinde soyad büyük harfle ayrılmamış); detayda kısa taziye metni | Yıl filtresi 2010+. Liste tarihi **duyuru tarihi olabilir**, şehadet tarihi sayılmaz. `robots.txt`: `/kurumlar` (foto) yasak |
+| EGM Özel Harekât | Aynı altyapı, **361 kayıt** | Ad, unvan, tarih | Ana listeyle çakışır; eşleştirme birleştirir |
+| EGM Havacılık | Tek sayfa, **24 kayıt** (1984+) | Ad, tarih | 1996 öncesi elenir |
+| EGM İstihbarat | Tek sayfa, 34 görsel | Ad + anlamı yazmayan yer/yıl | Tarih yok, mensup kimliği hassas: **otomatik alınmaz** |
 | **Sahil Güvenlik** `sg.gov.tr/sehitlerimiz` | Tek sayfa, **19 kişi**, 2001–2019 | Ad, tarih, foto, kişi PDF'i | PDF ve foto `/kurumlar` altında (yasak). Tekrarlanan bazı tarihler doğrulanmalı; ikinci kaynak şart |
-| **Jandarma** `vatandas.jandarma.gov.tr/sehit/sehitsorgu` | Tek HTML (5,6 MB), **son 100 kişi, 2020–2026** | Ad, rütbe, tarih, gömülü foto; formda baba adı alanı | Eskisi yalnız sorguyla. Tarihleri tek tek tarayan kaba kuvvet **yapılmaz** → kurumdan istenir. robots.txt bulunamadı |
+| **Jandarma** `vatandas.jandarma.gov.tr/sehit/sehitsorgu` | Tek HTML (5,6 MB), **son 100 kişi, 2020–2026** | Ad, rütbe, gömülü foto; satır detayında birlik, yer, olay ve açıkça "Şehadet Tarihi" (100/100 dolu) | Eskisi yalnız sorguyla. Tarihleri tek tek tarayan kaba kuvvet **yapılmaz** → kurumdan istenir. robots.txt bulunamadı |
 | Jandarma Havacılık | ? | Ayrı liste | Görev 1.4 |
 | **MSB** `msb.gov.tr` Şehitlerimiz / Şehit Bilgi Kapısı | Tarayıcıda açık, basit istemciye 302 | İçerik ölçülmedi | `robots.txt`: `*` izinli, **Claude dahil AI ajanları yasak**. Adaptörü kullanıcı çalıştırır; ayrıştırma LLM'siz |
 | OpenStreetMap | Açık, ODbL | Şehit adı taşıyan yerler | Atıf ve lisans koşulu |

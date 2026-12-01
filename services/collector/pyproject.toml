@@ -36,4 +36,6 @@ files = ["src", "tests"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "--strict-markers --strict-config"
+addopts = "--strict-markers --strict-config -m 'not db'"
+pythonpath = ["."]
+markers = ["db: gerçek PostgreSQL ister (corepack pnpm check:db)"]
