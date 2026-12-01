@@ -1,0 +1,40 @@
+{
+  "tarih": [
+    ["28.10.2026", "2026-10-28", "gun"],
+    ["5.03.2025", "2025-03-05", "gun"],
+    ["4 Aralık 2013", "2013-12-04", "gun"],
+    ["07 HAZİRAN 2001", "2001-06-07", "gun"],
+    ["22 AĞUSTOS 2009", "2009-08-22", "gun"],
+    ["20 Kasım 2019", "2019-11-20", "gun"],
+    ["Ağustos 1997", "1997-08", "ay"],
+    ["1997", "1997", "yil"],
+    ["2024-02-29", "2024-02-29", "gun"],
+    ["29.02.2023", null, null],
+    ["31.02.2020", null, null],
+    ["10.13.2020", null, null],
+    ["5 Foo 2020", null, null],
+    ["0001", null, null],
+    ["", null, null],
+    ["yaklaşık 1997", null, null],
+    ["1.1.97", null, null]
+  ],
+  "unvan": [
+    ["Şehit Polis Memuru Örnek KİŞİ", "Polis Memuru", "Örnek KİŞİ"],
+    ["ŞEHİT POLİS MEMURU ÖRNEK KİŞİ", "POLİS MEMURU", "ÖRNEK KİŞİ"],
+    ["Örnek KİŞİ", null, "Örnek KİŞİ"],
+    ["Polisan KİŞİ", null, "Polisan KİŞİ"],
+    ["Şehit", null, "Şehit"]
+  ],
+  "adSoyad": [
+    ["Mehmet Ali ÖRNEK", "Mehmet Ali", "ÖRNEK"],
+    ["Örnek İKİ SOYAD", "Örnek", "İKİ SOYAD"],
+    ["ÖRNEK KİŞİ", "ÖRNEK KİŞİ", null],
+    ["Örnek Kişi", "Örnek Kişi", null],
+    ["Örnek K.", "Örnek K.", null]
+  ],
+  "kucukHarf": [
+    ["IĞDIR", "ığdır"],
+    ["İSTANBUL", "istanbul"],
+    ["ŞIRNAK", "şırnak"]
+  ]
+}
