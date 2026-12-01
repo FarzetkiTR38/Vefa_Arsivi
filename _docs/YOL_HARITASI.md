@@ -18,7 +18,7 @@ Her görev yaklaşık tek oturumluktur. `[ ]` yapılacak · `[x]` bitti · `[~]`
 - [ ] 👤 **1.6** MSB adaptörünü çalıştır; Claude'a yalnız sayı/hata kodu raporunu ilet. (Siteyi Claude göremediği için seçicileri birkaç turda sen deneyeceksin.)
 - [ ] **1.7 Elle giriş + CSV içe aktarım.** Albüm/PDF/kitap için; kaynak künyesi zorunlu. *Bitti:* örnek CSV → claim.
 - [ ] **1.8 Günlük çalışma.** Görev Zamanlayıcı betiği + fark raporu. *Bitti:* ikinci çalışmada 0 yeni, 0 kopya.
-- [ ] **1.9 Başvuru taslakları.** 4982 dilekçeleri (MSB, JGK, EGM, MEB, Aile Bakanlığı), benzer projelere ve derneklere iş birliği mektubu. *Bitti:* `_docs/basvurular/` hazır.
+- [x] **1.9 Başvuru taslakları.** 4982 dilekçeleri (MSB, JGK, EGM, MEB, Aile Bakanlığı), benzer projelere ve derneklere iş birliği mektubu. *Bitti:* `_docs/basvurular/` hazır.
 - [ ] 👤 **1.10** Başvuruları gönder (CİMER / e-posta). **1996–2009'un anahtarı budur; erken gönder.**
 
 ## Faz 2 — Eşleştirme ve onay paneli

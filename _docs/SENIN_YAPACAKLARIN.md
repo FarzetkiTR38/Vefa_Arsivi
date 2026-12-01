@@ -6,7 +6,10 @@ Claude'un yapamayacağı ya da senin kararın olan işler burada birikir. Proje 
 - [ ] ⏳ Depoyu private yap (önerilir): GitHub → Settings → General → Danger Zone → Change visibility.
 
 ## Veri
-- [ ] ⏳ **1.10 Başvuruları gönder.** Taslaklar hazır olunca `_docs/basvurular/` altında.
+- [ ] ⏳ **1.10 Başvuruları gönder.**
+  1. [1-bilgi-edinme.md](basvurular/1-bilgi-edinme.md): CİMER'den 6 ayrı başvuru (MSB, JGK, EGM, SGK, MEB, ASHB).
+  2. [2-is-birligi.md](basvurular/2-is-birligi.md): benzer arşivlere A, derneklere B, valiliklere C metni.
+  3. Gelen listeyi/dosyayı depoya koyma; `data/gelen/` klasörüne koy ve Claude'a "dosya geldi" de. MSB'den gelen dosyayı Claude'a açtırma, önce söyle.
 - [ ] **1.6 MSB adaptörünü çalıştır.** Komutlar 1.5 bitince buraya yazılacak.
 
 ## Onay
