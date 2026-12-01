@@ -25,7 +25,8 @@
     "db:reset": "node packages/db/src/komut.ts sifirla",
     "check:db": "node scripts/check-db.mjs",
     "backup": "node scripts/yedek.mjs al",
-    "restore": "node scripts/yedek.mjs geri-yukle"
+    "restore": "node scripts/yedek.mjs geri-yukle",
+    "db:kaynak": "node packages/db/src/komut.ts kaynak"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

@@ -2,7 +2,7 @@ import { gocEt, sifirla } from "./goc.ts";
 import { TEST_DB, baglan, baglantiAyari } from "./ortam.ts";
 import { uydurmaVeri } from "./tohum.ts";
 
-const [komut] = process.argv.slice(2);
+const [komut, ...argumanlar] = process.argv.slice(2);
 
 switch (komut) {
   case "goc":
@@ -14,7 +14,18 @@ switch (komut) {
     await baglan(baglantiAyari(TEST_DB), uydurmaVeri);
     console.log(`${TEST_DB} sıfırdan kuruldu ve uydurma veriyle dolduruldu.`);
     break;
+  case "kaynak": {
+    // Elle girilecek yeni kaynak (kitap, albüm, kurum yanıtı). Sınıf: R1, R2, A, H, D (ILKELER.md)
+    const [kod, sinif, ad] = argumanlar;
+    if (!kod || !/^elle_[a-z0-9_]{2,40}$/.test(kod) || !sinif || !ad)
+      throw new Error('Kullanım: kaynak elle_kod R2 "Kaynak adı"');
+    await baglan(baglantiAyari(), (c) =>
+      c.query("insert into source (code, name, class) values ($1, $2, $3)", [kod, ad, sinif]),
+    );
+    console.log(`${kod} eklendi.`);
+    break;
+  }
   default:
-    console.error("Kullanım: node src/komut.ts goc|sifirla");
+    console.error("Kullanım: node src/komut.ts goc|sifirla|kaynak");
     process.exitCode = 1;
 }

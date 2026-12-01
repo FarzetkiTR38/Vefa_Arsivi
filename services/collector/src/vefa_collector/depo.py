@@ -75,11 +75,12 @@ class Depo:
         )
         return son != (k.sha256, adaptor.surum)
 
-    def belge(self, kod: str, yanit: Yanit, sha: str, yol: str) -> UUID:
+    def belge(self, kod: str, yanit: Yanit, sha: str, yol: str, kunye: str | None = None) -> UUID:
         return self._id(
-            """insert into raw_document (source_id, url, sha256, path, http_status, content_type)
-               select id, %s, %s, %s, %s, %s from source where code = %s returning id""",
-            yanit.url,
+            """insert into raw_document (source_id, url, citation, sha256, path, http_status, content_type)
+               select id, %s, %s, %s, %s, %s, %s from source where code = %s returning id""",
+            yanit.url or None,
+            kunye,
             sha,
             yol,
             yanit.durum,

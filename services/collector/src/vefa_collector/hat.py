@@ -58,7 +58,7 @@ def foto_yaz(kok: Path, foto: Foto) -> str:
 
 def ham_yaz(kok: Path, kod: str, yanit: Yanit) -> tuple[str, str]:
     sha = hashlib.sha256(yanit.govde).hexdigest()
-    uzanti = "json" if "json" in yanit.icerik_turu else "html"
+    uzanti = next((u for u in ("json", "csv") if u in yanit.icerik_turu), "html")
     goreli = f"raw/{kod}/{datetime.now(UTC):%Y-%m-%d}/{sha}.{uzanti}"
     _guvenli_yaz(kok / goreli, yanit.govde)
     return goreli, sha
@@ -132,7 +132,7 @@ def calistir(adaptor: Adaptor, istemci: Istemci, depo: Depo, veri: Path) -> Rapo
             if not degisenler:
                 continue  # Değişmeyen sayfanın ham kopyası tekrar saklanmaz.
             yol, sha = ham_yaz(veri, adaptor.kod, yanit)
-            belge = depo.belge(adaptor.kod, yanit, sha, yol)
+            belge = depo.belge(adaptor.kod, yanit, sha, yol, getattr(adaptor, "kunye", None))
             for k in degisenler:
                 sonuc = depo.kaydet(adaptor, belge, k)
                 sayac["yeni" if sonuc.yeni else "degisen"] += 1

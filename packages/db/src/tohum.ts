@@ -83,6 +83,9 @@ export async function tohumla(c: ClientBase): Promise<void> {
 
 /** Uydurma iki kişilik örnek. Yalnız test veritabanında kullanılır. */
 export async function uydurmaVeri(c: ClientBase): Promise<{ kisiler: string[]; iddialar: string[] }> {
+  await c.query(
+    "insert into source (code, name, class) values ('elle_uydurma', 'Uydurma', 'R2') on conflict do nothing",
+  );
   const kisiler: string[] = [];
   const iddialar: string[] = [];
   const tek = async (q: string, p: unknown[]): Promise<string> => {
