@@ -33,9 +33,9 @@ Her görev yaklaşık tek oturumluktur. `[ ]` yapılacak · `[x]` bitti · `[~]`
 - [ ] **2.9** Notlara göre hızlandırma.
 
 ## Faz 3 — Yayın paketi
-- [ ] **3.1 Paketleyici + doğrulayıcı.** *Bitti:* MIMARI'deki her ret koşulu için test.
-- [ ] **3.2 SQLite + FTS5**, Türkçe arama. *Bitti:* 10.000 uydurma kayıtta < 200 ms.
-- [ ] **3.3 İmza, fark paketi, tombstone.** *Bitti:* kaldırılan kişi istemciden silinir.
+- [x] **3.1 Paketleyici + doğrulayıcı.** *Bitti:* MIMARI'deki her ret koşulu için test.
+- [x] **3.2 SQLite + FTS5**, Türkçe arama. *Bitti:* 10.000 uydurma kayıtta < 200 ms.
+- [x] **3.3 İmza, fark paketi, tombstone.** *Bitti:* kaldırılan kişi istemciden silinir.
 
 ## Faz 4 — Tasarım dili
 - [ ] **4.1 Tasarım değişkenleri.** Renk, tipografi, boşluk, açık/koyu; `packages/tokens`.

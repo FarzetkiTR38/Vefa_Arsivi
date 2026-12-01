@@ -5,6 +5,7 @@ Claude'un yapamayacağı ya da senin kararın olan işler burada birikir. Proje 
 ## Hemen yapılabilir
 - [ ] ⏳ Depoyu private yap (önerilir): GitHub → Settings → General → Danger Zone → Change visibility.
 
+- [ ] **İmza anahtarını sakla:** `data/anahtar/imza.pem` dosyasını USB belleğe kopyala, kimseyle paylaşma. Kaybolursa uygulama güncellemelerini imzalayamazsın; yedeğe bilerek girmez.
 - [ ] ⏳ Haftada bir `data/backups/` içindeki en yeni klasörü harici diske **kopyala**. Aynı diskteki yedek, disk arızasına ve fotoğraf dosyalarının bozulmasına karşı korumaz (yer kaplamasın diye asıl dosyalara bağlıdır).
 
 ## Veri

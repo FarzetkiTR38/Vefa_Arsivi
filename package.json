@@ -32,7 +32,9 @@
     "panel:derle": "node scripts/panel.mjs derle",
     "panel": "node scripts/panel.mjs calistir",
     "db:olay": "node packages/db/src/komut.ts olay",
-    "db:devredilen": "node packages/db/src/komut.ts devredilen"
+    "db:devredilen": "node packages/db/src/komut.ts devredilen",
+    "paket": "node packages/bundle/src/komut.ts yerel",
+    "paket:acik": "node packages/bundle/src/komut.ts acik"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

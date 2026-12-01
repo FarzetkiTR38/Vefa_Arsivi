@@ -238,6 +238,22 @@ importers:
         specifier: 19.3.3
         version: 19.3.3
 
+  packages/bundle:
+    dependencies:
+      '@vefa/core':
+        specifier: workspace:*
+        version: link:../core
+      '@vefa/db':
+        specifier: workspace:*
+        version: link:../db
+      pg:
+        specifier: 8.23.1
+        version: 8.23.1
+    devDependencies:
+      '@types/pg':
+        specifier: 8.23.1
+        version: 8.23.1
+
   packages/core: {}
 
   packages/db:
