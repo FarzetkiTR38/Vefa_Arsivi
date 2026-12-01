@@ -12,7 +12,13 @@ Claude'un yapamayacağı ya da senin kararın olan işler burada birikir. Proje 
   1. [1-bilgi-edinme.md](basvurular/1-bilgi-edinme.md): CİMER'den 6 ayrı başvuru (MSB, JGK, EGM, SGK, MEB, ASHB).
   2. [2-is-birligi.md](basvurular/2-is-birligi.md): benzer arşivlere A, derneklere B, valiliklere C metni.
   3. Gelen listeyi/dosyayı depoya koyma; `data/gelen/` klasörüne koy ve Claude'a "dosya geldi" de. MSB'den gelen dosyayı Claude'a açtırma, önce söyle.
-- [ ] **1.6 MSB adaptörünü çalıştır.** Komutlar 1.5 bitince buraya yazılacak.
+- [ ] **1.6 MSB sayfasını içe al.**
+  1. Tarayıcında `https://www.msb.gov.tr/SehitVefat/Sehitlerimiz` sayfasını aç, listenin tamamı görünene kadar ilerle.
+  2. Ctrl+S → *Web Sayfası, Yalnızca HTML* → proje içinde `data/gelen/msb/1.html`. Sayfa sayfa ilerliyorsa `2.html`, `3.html`…
+  3. **Kendi** terminalinde çalıştır (Claude'un içinde bilerek çalışmaz): `cd services/collector`, sonra `uv run python -m vefa_collector msb --prova`
+  4. Kişi sayısı doğru görünüyorsa aynı komutu `--prova` olmadan çalıştır. Eski dosyaları klasörden silme; kayıtlar azalırsa sistem güvenlik için reddeder.
+  5. `HATA` çıkarsa Claude'a yalnız o satırı ilet (sayı içerir, isim içermez). Sayfa içeriğini yapıştırma.
+- [ ] **1.8 Günlük koşuyu zamanla** (isteğe bağlı). Docker Desktop → Settings → General → *Start Docker Desktop when you sign in*. Sonra Windows *Görev Zamanlayıcı* → *Temel Görev Oluştur* → her gün 12:00 → *Program başlat*: program `node`, bağımsız değişken `scripts/gunluk.mjs`, başlangıç yeri proje klasörü. Sonuç: `data/gunluk/`.
 
 ## Onay
 - [ ] **2.8 İlk 100 profili onayla** ve takıldığın yerleri yaz (2.9 buna göre yapılır).
