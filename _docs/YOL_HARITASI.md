@@ -12,7 +12,7 @@ Her görev yaklaşık tek oturumluktur. `[ ]` yapılacak · `[x]` bitti · `[~]`
 ## Faz 1 — Veri toplama
 - [x] **1.1 Toplayıcı çekirdeği.** robots, hız sınırı, ham arşiv, yapı bozulma alarmı. *Bitti:* sahte sunucuda yasak yol istenmiyor.
 - [x] **1.2 Sahil Güvenlik** (19 kişi; uçtan uca ilk kaynak). *Bitti:* 19 kayıt raw → claim.
-- [ ] **1.3 Jandarma** (son 100 + gömülü foto). *Bitti:* listedeki kayıtların tamamı, foto hak kayıtlı.
+- [x] **1.3 Jandarma** (son 100 + gömülü foto). *Bitti:* listedeki kayıtların tamamı, foto hak kayıtlı.
 - [ ] **1.4 EGM** ana liste + Özel Harekât, İstihbarat, Havacılık, Jandarma Havacılık. Önce robots ve toplam ölç. *Bitti:* liste sonuna kadar alındı, sayı raporlandı, tarih türü `duyuru` işaretli.
 - [x] **1.5 MSB adaptörü** (LLM'siz). Site basit istemciyi geri çevirdiği için ağdan değil, kullanıcının tarayıcıdan kaydettiği sayfadan okur. *Bitti:* testler yeşil, rapor yalnız sayı/hata kodu içeriyor.
 - [ ] 👤 **1.6** MSB adaptörünü çalıştır; Claude'a yalnız sayı/hata kodu raporunu ilet.
@@ -22,7 +22,7 @@ Her görev yaklaşık tek oturumluktur. `[ ]` yapılacak · `[x]` bitti · `[~]`
 - [ ] 👤 **1.10** Başvuruları gönder (CİMER / e-posta). **1996–2009'un anahtarı budur; erken gönder.**
 
 ## Faz 2 — Eşleştirme ve onay paneli
-- [ ] **2.1 Eşleştirici.** Skor + gerekçe, kaynaklar arası adaylar. *Bitti:* elle etiketli uydurma sette yanlış "çok güçlü" = 0.
+- [x] **2.1 Eşleştirici.** Skor + gerekçe, kaynaklar arası adaylar. *Bitti:* elle etiketli uydurma sette yanlış "çok güçlü" = 0.
 - [ ] **2.2 Panel iskeleti.** Yalnız 127.0.0.1, parola, denetim kaydı. *Bitti:* ağdaki başka cihazdan açılmıyor.
 - [ ] **2.3 Onay kuyruğu.** Yan yana kaynaklar, klavyeyle kabul/ret/düzelt, geri al. *Bitti:* bir kayıt ≤ 20 sn'de onaylanabiliyor.
 - [ ] **2.4 Birleştirme ekranı.** Aday, farklar, birleştir/ayır. *Bitti:* birleştir → geri al kayıpsız.

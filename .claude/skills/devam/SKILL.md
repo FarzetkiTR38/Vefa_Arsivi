@@ -14,7 +14,7 @@ Kullanıcı 1 Aralık 2026'da bu döngü için yetki verdi: her değişikliği *
 3. **Kontrol et (commit öncesi).** Hepsi geçmeden commit yok:
    - `corepack pnpm check` yeşil
    - görevin *Bitti* ölçütü gerçekten çalıştırılarak sağlandı
-   - önemli denetimler bozuk girdiyle denendi (hata yakalıyor mu)
+   - önemli denetimler `python scripts/mutasyon.py` ile denendi (taban yeşil değilse sonuç geçersizdir)
    - `git diff` baştan sona okundu
 4. **Commit.** Yalnız `bash scripts/gonder.sh <mesaj-dosyası> [--db] <dosyalar>` ile (denetim düşerse göndermez; elle `git commit` yok). Komutları `set -e` ile zincirle. Dosyaları adıyla ver. Mesaj: `<görev no>: <ne yapıldı>`. Yol haritası işareti ve `DURUM.md` aynı commit'te. Sonuna oturumun verdiği Co-Authored-By satırı.
 5. **Push.** Yalnız `gelistirme` dalına. `--force`, `--no-verify`, geçmişi yeniden yazma yok. Reddedilirse nedenini bul; körlemesine pull/merge yapma.

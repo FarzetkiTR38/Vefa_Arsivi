@@ -33,4 +33,6 @@ Windows 10, Node 24, Python 3.12, uv, Docker (elle açılır). Her şey **locald
 - `cd services/collector && uv sync` · `uv run pytest`
 - TypeScript 6.0'da sabit: typescript-eslint 8.74 TS 7'yi desteklemiyor.
 - İnternet yavaş (ilk kurulum dakikalar sürer): kurulumları arka planda çalıştır, kopyasını başlatma.
+- Bash aracı `set -e`yi dikkate almaz ve çift ters eğik çizgiyi teke indirir: adımların çıkış kodunu yazdır, kod dosyalarını Write/Edit ile değiştir.
+- `corepack pnpm check:db` (Docker açık olmalı) · `db:goc` · `db:eslestir` · `backup`. `db:reset` yalnız `vefa_test`.
 - Bash'e çok uzun komut/heredoc verme (kesiliyor); dosyaları Write ile yaz.

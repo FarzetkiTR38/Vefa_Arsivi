@@ -27,7 +27,8 @@
     "backup": "node scripts/yedek.mjs al",
     "restore": "node scripts/yedek.mjs geri-yukle",
     "db:kaynak": "node packages/db/src/komut.ts kaynak",
-    "gunluk": "node scripts/gunluk.mjs"
+    "gunluk": "node scripts/gunluk.mjs",
+    "db:eslestir": "node packages/db/src/komut.ts eslestir"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
