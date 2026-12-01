@@ -1,5 +1,5 @@
 // İl, kurum ve rütbe sözlükleri. Tanınmayan değer uydurulmaz: null döner, ham hâli korunur.
-import { anahtar, temizle } from "./metin.ts";
+import { adBicimi, anahtar, temizle } from "./metin.ts";
 
 /** Plaka sırasıyla 81 il. */
 export const ILLER = (
@@ -29,6 +29,24 @@ const IL_ANAHTAR = new Map([...ILLER.map((il) => [anahtar(il), il] as const), ..
 
 export function ilBul(ham: string): string | null {
   return IL_ANAHTAR.get(anahtar(ham).replace(/ (ili|valiligi)$/, "")) ?? null;
+}
+
+/**
+ * "VAN-ERCİŞ-KOZLUCA MAH. 43.KM" → "Erciş, Van". Mahalle, mevki, yol ve kilometre yayınlanmaz.
+ * İl tanınmıyorsa null: yer gösterilmez.
+ */
+export function yerKisa(ham: string): string | null {
+  const parcalar = temizle(ham)
+    .split(/\s*[-–/,]\s*/)
+    .filter(Boolean);
+  const il = ilBul(parcalar[0] ?? "");
+  if (!il) return null;
+  const ilce = parcalar[1] ?? "";
+  // İlçe yalnız tek/iki sözcüklü düz ad ise alınır; mahalle, köy, yol, sınır, kilometre değilse.
+  const duz = /^[\p{L}]+( [\p{L}]+)?$/u.test(ilce) && !ilBul(ilce);
+  const yasak =
+    /(^| )(mah|mahalle|mahallesi|koy|koyu|mevki|mevkii|yol|yolu|otoyolu|karayolu|km|sinir|siniri|sinirlari|bolge|bolgesi|alan|alani|dag|dagi|merkez|us|ussu)( |$)/;
+  return duz && anahtar(ilce) && !yasak.test(anahtar(ilce)) ? `${adBicimi(ilce)}, ${il}` : il;
 }
 
 export const KURUMLAR = {

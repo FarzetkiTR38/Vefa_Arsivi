@@ -1,3 +1,4 @@
+import { devredilenOnay } from "./devredilen.ts";
 import { eslestir } from "./eslestir.ts";
 import { gocEt, sifirla } from "./goc.ts";
 import { olayOner } from "./olay.ts";
@@ -15,6 +16,9 @@ switch (komut) {
     await sifirla(TEST_DB);
     await baglan(baglantiAyari(TEST_DB), uydurmaVeri);
     console.log(`${TEST_DB} sıfırdan kuruldu ve uydurma veriyle dolduruldu.`);
+    break;
+  case "devredilen":
+    console.log(JSON.stringify(await baglan(baglantiAyari(), devredilenOnay), null, 1));
     break;
   case "olay":
     console.log(`yeni_oneri=${String(await baglan(baglantiAyari(), olayOner))}`);

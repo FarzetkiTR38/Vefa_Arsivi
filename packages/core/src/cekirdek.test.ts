@@ -17,6 +17,7 @@ import {
   temizle,
   unvanAyir,
   yaprak,
+  yerKisa,
 } from "./index.ts";
 
 describe("metin", () => {
@@ -132,6 +133,19 @@ describe("sözlük", () => {
     ["Bilinmeyen", null],
   ])("il %s → %s", (a, b) => {
     expect(ilBul(a)).toBe(b);
+  });
+  test.each([
+    ["VAN-ERCİŞ-KOZLUCA MAHALLESİ 43.KM.Sİ", "Erciş, Van"],
+    ["SAKARYA- AKYAZI- VAKIF MAHALLESİ", "Akyazı, Sakarya"],
+    ["ANKARA-NİĞDE OTOYOLU 48.KM.Sİ", "Ankara"],
+    ["ŞIRNAK / Merkez", "Şırnak"],
+    ["Ankara - Konya", "Ankara"],
+    ["HAKKÂRİ-ÇUKURCA", "Çukurca, Hakkari"],
+    ["SİİRT-ÖRNEK DAĞI-KUZEYİ", "Siirt"],
+    ["IRAK KUZEYİ", null],
+    ["", null],
+  ])("yayındaki yer %s → %s", (ham, beklenen) => {
+    expect(yerKisa(ham)).toBe(beklenen);
   });
   test.each([
     ["J. Uzm.Çvş.", "Jandarma Uzman Çavuş"],
