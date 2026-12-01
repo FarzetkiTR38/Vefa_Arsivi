@@ -6,7 +6,7 @@ Her görev yaklaşık tek oturumluktur. `[ ]` yapılacak · `[x]` bitti · `[~]`
 - [x] **0.1 İskelet.** pnpm workspace, TS/ESLint/Vitest, uv projesi, `.env.example`. *Bitti:* `pnpm check` ve `uv run pytest` yeşil.
 - [ ] 👤 **0.2** Docker Desktop'ı aç (oturum başında yeter).
 - [ ] **0.3 Veritabanı.** docker-compose Postgres (yalnız 127.0.0.1:5433), Drizzle şeması, ilk migrasyon, uydurma tohum veri. *Bitti:* `pnpm db:reset` sıfırdan kurar.
-- [ ] **0.4 Çekirdek.** Türkçe normalize, hassasiyetli tarih, il/ilçe, kurum ve rütbe sözlüğü. *Bitti:* İ/ı, kısaltma ve tarih uç durumları testli.
+- [x] **0.4 Çekirdek.** Türkçe normalize, hassasiyetli tarih, il/ilçe, kurum ve rütbe sözlüğü. *Bitti:* İ/ı, kısaltma ve tarih uç durumları testli.
 - [ ] **0.5 Emniyet kemerleri.** Gizli/kişisel veri sızıntısını engelleyen pre-commit (data/, görsel, dump, .env), `pnpm backup` + `restore`. *Bitti:* yasak dosya commit edilemiyor; geri yükleme denendi.
 
 ## Faz 1 — Veri toplama

@@ -4,6 +4,8 @@
 
 ## Yapılanlar
 - GPT belgesi okundu, kaynaklar ve benzer projeler ölçüldü, plan yazıldı.
+- **0.4 bitti:** `packages/core` — Türkçe metin, hassasiyetli tarih, 81 il, kurum, rütbe; mutasyonla sınandı.
+- **0.5a:** sızıntı taraması commit/push kancası olarak kurulu (yedek kısmı bekliyor).
 - **0.1 bitti:** pnpm workspace + `packages/core`, uv projesi `services/collector`. `corepack pnpm check` ve `uv run pytest` yeşil; biçim, lint, tip ve test denetimlerinin bozuk kodda kırıldığı denendi..
 
 ## Alınan kararlar
