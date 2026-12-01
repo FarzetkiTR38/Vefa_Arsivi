@@ -16,7 +16,7 @@ Kullanıcı 1 Aralık 2026'da bu döngü için yetki verdi: her değişikliği *
    - görevin *Bitti* ölçütü gerçekten çalıştırılarak sağlandı
    - önemli denetimler bozuk girdiyle denendi (hata yakalıyor mu)
    - `git diff` baştan sona okundu
-4. **Commit.** Dosyaları adıyla ekle (`git add -A` yok). Mesaj: `<görev no>: <ne yapıldı>`. Yol haritası işareti ve `DURUM.md` aynı commit'te. Sonuna oturumun verdiği Co-Authored-By satırı.
+4. **Commit.** Yalnız `bash scripts/gonder.sh <mesaj-dosyası> [--db] <dosyalar>` ile (denetim düşerse göndermez; elle `git commit` yok). Komutları `set -e` ile zincirle. Dosyaları adıyla ver. Mesaj: `<görev no>: <ne yapıldı>`. Yol haritası işareti ve `DURUM.md` aynı commit'te. Sonuna oturumun verdiği Co-Authored-By satırı.
 5. **Push.** Yalnız `gelistirme` dalına. `--force`, `--no-verify`, geçmişi yeniden yazma yok. Reddedilirse nedenini bul; körlemesine pull/merge yapma.
 6. **Kontrol et (push sonrası).** `git status` temiz, yerel ve uzak HEAD aynı, push edilen dosya listesinde beklenmeyen şey yok. Sorun varsa yeni commit ile düzelt.
 7. **Sıradaki göreve geç.** Token/süre bitiyorsa çalışır hâlde commit et, kaldığın yeri `DURUM.md`'ye yaz.

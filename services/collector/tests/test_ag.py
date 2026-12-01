@@ -162,6 +162,8 @@ def test_cok_buyuk_yanit_reddedilir() -> None:
         ("User-agent: *\nDisallow: /ara?", "/arsiv", True),
         ("User-agent: *\nDisallow:", "/a", True),
         ("User-agent: vefaarsivibot\nDisallow: /\n\nUser-agent: *\nAllow: /", "/a", False),
+        ("User-agent: *\nDisallow: /a/b\nAllow: /a", "/a/b", False),
+        ("User-agent: VefaArsiviBot\nUser-agent: B\nDisallow: /", "/a", False),
         ("User-agent: A\nUser-agent: VefaArsiviBot\nDisallow: /", "/a", False),
         ("User-agent: *\nDisallow: /a # açıklama", "/a", False),
         ("<!DOCTYPE html><html><body>404</body></html>", "/a", True),
