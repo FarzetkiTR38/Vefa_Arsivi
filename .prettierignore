@@ -1,0 +1,6 @@
+data/
+pnpm-lock.yaml
+**/.venv/
+**/uv.lock
+# Belgeler elle biçimlendirilir (tablolar, şemalar)
+*.md

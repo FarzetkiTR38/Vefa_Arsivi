@@ -1,0 +1,1 @@
+export { PROJE_ADI, BAGIMSIZLIK_IBARESI, KAPSAM_BASLANGICI } from "./proje.ts";

@@ -1,0 +1,25 @@
+# Veri ve kişisel içerik: depo herkese açık, ASLA eklenmez
+/data/
+*.dump
+*.sql.gz
+*.sqlite
+*.sqlite3
+.env
+.env.*
+!.env.example
+
+node_modules/
+.next/
+out/
+dist/
+.expo/
+.turbo/
+*.tsbuildinfo
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.log
+.DS_Store
+Thumbs.db
