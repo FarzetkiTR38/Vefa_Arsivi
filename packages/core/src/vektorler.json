@@ -23,7 +23,14 @@
     ["ŞEHİT POLİS MEMURU ÖRNEK KİŞİ", "POLİS MEMURU", "ÖRNEK KİŞİ"],
     ["Örnek KİŞİ", null, "Örnek KİŞİ"],
     ["Polisan KİŞİ", null, "Polisan KİŞİ"],
-    ["Şehit", null, "Şehit"]
+    ["Şehit", null, "Şehit"],
+    ["Şehidimiz 4.Sınıf Emniyet Müdürü Örnek Kişi", "4.Sınıf Emniyet Müdürü", "Örnek Kişi"],
+    ["Şehit 3. Sınıf Emniyet Müdürü Örnek KİŞİ", "3. Sınıf Emniyet Müdürü", "Örnek KİŞİ"],
+    ["Şehit Polis  Memur Örnek KİŞİ", "Polis Memur", "Örnek KİŞİ"],
+    ["Şehit Pilot Emniyet Amiri Örnek KİŞİ", "Pilot Emniyet Amiri", "Örnek KİŞİ"],
+    ["Şehit İşçi Örnek KİŞİ", "İşçi", "Örnek KİŞİ"],
+    ["Şehit Kıdemli Başpolis Memuru Örnek KİŞİ", "Kıdemli Başpolis Memuru", "Örnek KİŞİ"],
+    ["Pilotoğlu Örnek KİŞİ", null, "Pilotoğlu Örnek KİŞİ"]
   ],
   "adSoyad": [
     ["Mehmet Ali ÖRNEK", "Mehmet Ali", "ÖRNEK"],

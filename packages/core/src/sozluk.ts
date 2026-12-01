@@ -114,8 +114,9 @@ export function rutbeOku(ham: string): Rutbe {
   return { ham: temiz, acik: acik.length ? acik.join(" ") : null };
 }
 
+// services/collector/metin.py ile aynı liste; vektorler.json ikisini de sınar.
 const UNVAN =
-  /^(?:şehit|sehit|polis memuru|polis|komiser yardımcısı|başkomiser|komiser|emniyet müdürü|emniyet amiri|başpolis memuru|kıdemli başpolis memuru|bekçi|çarşı ve mahalle bekçisi|güvenlik korucusu|köy korucusu)(?=\s)/u;
+  /^(?:şehidimiz|şehit|sehit|[1-4]\. ?sınıf emniyet(?: müdürü)?|kıdemli başpolis memuru|başpolis memuru|polis memuru|polis memur|polis|pilot|komiser yardımcısı|başkomiser|komiser|emniyet müdürü|emniyet amiri|çarşı ve mahalle bekçisi|bekçi|güvenlik korucusu|köy korucusu|teknisyen|teknisyen yardımcısı|sivil memur|memur|işçi|aşçı|hizmetli)(?=\s)/u;
 
 /** Baştaki "Şehit", "Polis Memuru" gibi unvanları ayırır. Ad hiçbir zaman boş kalmaz. */
 export function unvanAyir(ham: string): { unvan: string | null; ad: string } {
@@ -127,7 +128,7 @@ export function unvanAyir(ham: string): { unvan: string | null; ad: string } {
     if (!m) break;
     const parca = kalan.slice(0, m[0].length);
     kalan = kalan.slice(m[0].length).trim();
-    if (!/^(şehit|sehit)$/.test(m[0])) unvanlar.push(parca);
+    if (!/^(şehit|sehit|şehidimiz)$/.test(m[0])) unvanlar.push(parca);
   }
   return { unvan: unvanlar.length ? unvanlar.join(" ") : null, ad: kalan };
 }

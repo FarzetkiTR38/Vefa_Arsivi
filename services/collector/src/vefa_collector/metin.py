@@ -11,9 +11,10 @@ _AYLAR = ("ocak", "şubat", "mart", "nisan", "mayıs", "haziran", "temmuz", "ağ
 _AY_NO = {ad: i for i, ad in enumerate((*_AYLAR, "kasım", "aralık"), 1)}
 _GORUNMEZ = re.compile("[\u200b-\u200f\u2060\ufeff\u00ad]")
 _UNVAN = re.compile(
-    r"(?:şehit|sehit|polis memuru|polis|komiser yardımcısı|başkomiser|komiser|emniyet müdürü|emniyet amiri"
-    r"|başpolis memuru|kıdemli başpolis memuru|bekçi|çarşı ve mahalle bekçisi"
-    r"|güvenlik korucusu|köy korucusu)(?=\s)"
+    r"(?:şehidimiz|şehit|sehit|[1-4]\. ?sınıf emniyet(?: müdürü)?|kıdemli başpolis memuru"
+    r"|başpolis memuru|polis memuru|polis memur|polis|pilot|komiser yardımcısı|başkomiser"
+    r"|komiser|emniyet müdürü|emniyet amiri|çarşı ve mahalle bekçisi|bekçi|güvenlik korucusu"
+    r"|köy korucusu|teknisyen|teknisyen yardımcısı|sivil memur|memur|işçi|aşçı|hizmetli)(?=\s)"
 )
 
 Tarih = dict[str, str]
@@ -64,7 +65,7 @@ def unvan_ayir(ham: str) -> tuple[str | None, str]:
     unvanlar: list[str] = []
     while m := _UNVAN.match(kalan.replace("İ", "i").replace("I", "ı").lower()):
         parca, kalan = kalan[: m.end()], kalan[m.end() :].strip()
-        if m[0] not in ("şehit", "sehit"):
+        if m[0] not in ("şehit", "sehit", "şehidimiz"):
             unvanlar.append(parca)
     return (" ".join(unvanlar) or None, kalan)
 
