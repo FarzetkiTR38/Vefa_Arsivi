@@ -5,6 +5,8 @@ Claude'un yapamayacağı ya da senin kararın olan işler burada birikir. Proje 
 ## Hemen yapılabilir
 - [ ] ⏳ Depoyu private yap (önerilir): GitHub → Settings → General → Danger Zone → Change visibility.
 
+- [ ] ⏳ Haftada bir `data/backups/` içindeki en yeni klasörü harici diske **kopyala**. Aynı diskteki yedek, disk arızasına ve fotoğraf dosyalarının bozulmasına karşı korumaz (yer kaplamasın diye asıl dosyalara bağlıdır).
+
 ## Veri
 - [ ] ⏳ **1.10 Başvuruları gönder.**
   1. [1-bilgi-edinme.md](basvurular/1-bilgi-edinme.md): CİMER'den 6 ayrı başvuru (MSB, JGK, EGM, SGK, MEB, ASHB).

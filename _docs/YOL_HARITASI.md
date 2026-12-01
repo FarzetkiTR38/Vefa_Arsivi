@@ -7,11 +7,11 @@ Her görev yaklaşık tek oturumluktur. `[ ]` yapılacak · `[x]` bitti · `[~]`
 - [x] 👤 **0.2** Docker Desktop'ı aç (oturum başında yeter).
 - [x] **0.3 Veritabanı.** docker-compose Postgres (yalnız 127.0.0.1:5433), Drizzle şeması, ilk migrasyon, uydurma tohum veri. *Bitti:* `pnpm db:reset` sıfırdan kurar.
 - [x] **0.4 Çekirdek.** Türkçe normalize, hassasiyetli tarih, il/ilçe, kurum ve rütbe sözlüğü. *Bitti:* İ/ı, kısaltma ve tarih uç durumları testli.
-- [ ] **0.5 Emniyet kemerleri.** Gizli/kişisel veri sızıntısını engelleyen pre-commit (data/, görsel, dump, .env), `pnpm backup` + `restore`. *Bitti:* yasak dosya commit edilemiyor; geri yükleme denendi.
+- [x] **0.5 Emniyet kemerleri.** Gizli/kişisel veri sızıntısını engelleyen pre-commit (data/, görsel, dump, .env), `pnpm backup` + `restore`. *Bitti:* yasak dosya commit edilemiyor; geri yükleme denendi.
 
 ## Faz 1 — Veri toplama
 - [x] **1.1 Toplayıcı çekirdeği.** robots, hız sınırı, ham arşiv, yapı bozulma alarmı. *Bitti:* sahte sunucuda yasak yol istenmiyor.
-- [ ] **1.2 Sahil Güvenlik** (19 kişi; uçtan uca ilk kaynak). *Bitti:* 19 kayıt raw → claim.
+- [x] **1.2 Sahil Güvenlik** (19 kişi; uçtan uca ilk kaynak). *Bitti:* 19 kayıt raw → claim.
 - [ ] **1.3 Jandarma** (son 100 + gömülü foto). *Bitti:* listedeki kayıtların tamamı, foto hak kayıtlı.
 - [ ] **1.4 EGM** ana liste + Özel Harekât, İstihbarat, Havacılık, Jandarma Havacılık. Önce robots ve toplam ölç. *Bitti:* liste sonuna kadar alındı, sayı raporlandı, tarih türü `duyuru` işaretli.
 - [ ] **1.5 MSB adaptörü** (LLM'siz). Claude yazar, uydurma fixture ile test eder. *Bitti:* testler yeşil, rapor yalnız sayı/hata kodu içeriyor.

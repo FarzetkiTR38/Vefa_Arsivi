@@ -23,7 +23,9 @@
     "db:uret": "cd packages/db && node node_modules/drizzle-kit/bin.cjs generate",
     "db:goc": "node packages/db/src/komut.ts goc",
     "db:reset": "node packages/db/src/komut.ts sifirla",
-    "check:db": "node scripts/check-db.mjs"
+    "check:db": "node scripts/check-db.mjs",
+    "backup": "node scripts/yedek.mjs al",
+    "restore": "node scripts/yedek.mjs geri-yukle"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
