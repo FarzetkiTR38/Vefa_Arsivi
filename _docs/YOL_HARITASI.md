@@ -13,11 +13,11 @@ Her görev yaklaşık tek oturumluktur. `[ ]` yapılacak · `[x]` bitti · `[~]`
 - [x] **1.1 Toplayıcı çekirdeği.** robots, hız sınırı, ham arşiv, yapı bozulma alarmı. *Bitti:* sahte sunucuda yasak yol istenmiyor.
 - [x] **1.2 Sahil Güvenlik** (19 kişi; uçtan uca ilk kaynak). *Bitti:* 19 kayıt raw → claim.
 - [x] **1.3 Jandarma** (son 100 + gömülü foto). *Bitti:* listedeki kayıtların tamamı, foto hak kayıtlı.
-- [ ] **1.4 EGM** ana liste + Özel Harekât, İstihbarat, Havacılık, Jandarma Havacılık. Önce robots ve toplam ölç. *Bitti:* liste sonuna kadar alındı, sayı raporlandı, tarih türü `duyuru` işaretli.
+- [x] **1.4 EGM** ana liste + Özel Harekât, İstihbarat, Havacılık, Jandarma Havacılık. Önce robots ve toplam ölç. *Bitti:* liste sonuna kadar alındı, sayı raporlandı, tarih türü `duyuru` işaretli.
 - [x] **1.5 MSB adaptörü** (LLM'siz). Site basit istemciyi geri çevirdiği için ağdan değil, kullanıcının tarayıcıdan kaydettiği sayfadan okur. *Bitti:* testler yeşil, rapor yalnız sayı/hata kodu içeriyor.
 - [ ] 👤 **1.6** MSB adaptörünü çalıştır; Claude'a yalnız sayı/hata kodu raporunu ilet.
 - [x] **1.7 Elle giriş + CSV içe aktarım.** Albüm/PDF/kitap için; kaynak künyesi zorunlu. *Bitti:* örnek CSV → claim.
-- [ ] **1.8 Günlük çalışma.** Görev Zamanlayıcı betiği + fark raporu. *Bitti:* ikinci çalışmada 0 yeni, 0 kopya.
+- [x] **1.8 Günlük çalışma.** Görev Zamanlayıcı betiği + fark raporu. *Bitti:* ikinci çalışmada 0 yeni, 0 kopya.
 - [x] **1.9 Başvuru taslakları.** 4982 dilekçeleri (MSB, JGK, EGM, MEB, Aile Bakanlığı), benzer projelere ve derneklere iş birliği mektubu. *Bitti:* `_docs/basvurular/` hazır.
 - [ ] 👤 **1.10** Başvuruları gönder (CİMER / e-posta). **1996–2009'un anahtarı budur; erken gönder.**
 
