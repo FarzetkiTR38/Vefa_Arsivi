@@ -1,39 +1,36 @@
 # Durum
 
-**Güncelleme:** 1 Aralık 2026 · **Aşama:** Faz 2 · **Sıradaki:** 2.2 Panel iskeleti
+**Güncelleme:** 1 Aralık 2026 · **Aşama:** Faz 5 sonu · **Sıradaki:** 5.7'nin kalanı, sonra 6.1 (Expo)
 
 ## Bitenler
-- **Faz 0** (0.1–0.5): iskelet, PostgreSQL şeması + kuralları, Türkçe çekirdek, sızıntı kancası, denetimli gönderme (`scripts/gonder.sh`), yedek + geri yükleme provası.
-- **Faz 1** (👤 1.6 ve 1.10 hariç): ağ katmanı, boru hattı, SGK/JGK/EGM/Özel Harekât/Havacılık gerçek veride; elle CSV girişi; MSB kayıtlı sayfa okuyucusu (gerçek sayfada denenmedi); günlük koşu; başvuru taslakları.
-- **2.1:** eşleştirici (`corepack pnpm db:eslestir`).
+- **Faz 0–1** (👤 1.6, 1.10 hariç), **Faz 2** (2.1–2.7), **Faz 3**, **Faz 4**, **Faz 5** (5.1–5.6; 5.7 kısmen).
+- Panel: `corepack pnpm panel` (3100) · Site: `corepack pnpm web` (3200) · Paket: `corepack pnpm paket`.
 
 ## Veritabanının gerçek hâli (vefa)
 | | |
 |---|---|
-| Kişi (taslak) | 914 — SGK 19, JGK 100, EGM 413, Özel Harekât 359, Havacılık 23 |
-| İddia | 4.654, hepsi `bekliyor` |
-| Fotoğraf | 100 (JGK), hepsi `bekliyor`; tamamı ≤ 10 yıl → yayın kapısı 7.1 |
-| Eşleşme adayı | 31 (3 çok güçlü, 28 incele) |
-| Yayınlanan | 0 (onay kullanıcıda: 2.8) |
-| Yıllara göre | 1996–2009: **13** · 2010–2016: 196 · 2017–2026: 705 |
+| Kişi | 901 (15 mükerrer birleşti) |
+| Yerel pakette yayında | **152**, hepsi 2017–2026, hepsi `claude` onaylı |
+| Herkese açık pakette | **0** (yalnız `sahip` onayı girer) |
+| Bekleyen | 590 açık şehadet tarihi yok · 151 eşleşme kararı · 7 ad elle · 1 ad çelişiyor |
+| Eşleşme adayı | 78 · Olay: 9 onaylı, 4 bekliyor · Fotoğraf: 100 onaylı (hepsi ≤ 10 yıl) |
 
-914, kıyas sayısının (6.782) yaklaşık %13'ü; mükerrerler birleşince biraz azalır. **Bilinen otomatik kaynaklar bitti**; kalan büyük bölüm TSK (1.6) ve 1996–2009 (1.10 başvuruları) ile gelir.
+**1996–2009 için güvenilir tarihli kayıt yok.** Önceki 13/196/705 dağılımı yanlıştı: Özel Harekât listesindeki tarihler siteye yükleme günüydü (tek güne 62 kişi). Bilinen otomatik kaynaklar bitti; kalan TSK (1.6) ve başvurularla (1.10) gelir.
+
+## Gerçek veriden öğrenilenler
+- Uydurma testler kaynağın gerçek tuhaflıklarını göstermez. Yeni kaynakta **önce değerleri gözle oku** (dağılım, çift sözcük, aynı güne yığılma), sonra onayla.
+- JGK `adi` alanı soyadı içerir. EGM listesinde `default` (Giriş) kişi değildir. EGM tarihi duyurudur; gerçek tarih kişi sayfası metninden okunur.
+- Kaynak 5xx verirse üstüne gitme: `python -m vefa_collector yeniden <kaynak>` ham dosyadan ağsız çalışır.
 
 ## Alınan kararlar
-- Ad: **Vefa Arşivi**. Kapsam: 1996+, güvenlik + kamu görevlileri + 15 Temmuz. Onay: yalnız proje sahibi.
-- Fotoğraf: resmî fotoğraf kaynağıyla; ≤ 10 yıl olanlar herkese açık yayında 7.1'e kadar kapalı; robots.txt'in yasakladığı klasör bot ile çekilmez.
-- 0 TL, her şey localde. Çalışma dalı `gelistirme`; `main` kullanıcıda.
-- EGM/SGK liste tarihi `duyuru` türündedir; şehadet tarihi saymak panelde insan kararıdır. JGK'da alan başlığı açıkça "Şehadet Tarihi".
-- JGK detay yanıtından yalnız ekranda gösterilen alanlar saklanır. EGM İstihbarat listesi otomatik alınmaz.
-- Eşleştiricide herhangi bir uyarı varsa skor ne olursa olsun "incele".
-
-## Panelde (2.2–2.7) unutulmayacaklar
-- Panel `vefa.actor` ayarını her işlemde yazmalı (denetim kaydı).
-- `kurum` iddiası koddur (`egm`, `jgk`…), `KURUMLAR` sözlüğünden gösterilir. EGM ana listesinde 137 kayıtta soyad ayrılmamış.
-- `olay` iddiası kaynak metnidir: aynen yayınlanmaz, kendi cümlemizle yazılır.
-- Medyada `publish_after` boş gelir; onaylı şehadet tarihinden `portreYayinTarihi` ile hesaplanır.
+- Kapsam 1996+, güvenlik + kamu + 15 Temmuz. 0 TL, her şey localde. Dal `gelistirme`; `main` kullanıcıda.
+- Devredilen onay kuralları: `packages/db/src/devredilen.ts` ve skill. Ad, kurum, tek ve açık şehadet tarihi; çelişkisiz.
+- Yer yayında en çok il/ilçe (`yerKisa`). Birlik, olay metni, baba adı pakete hiç girmez.
+- 366 Gün'e yalnız günü bilinen `sehadet` türü tarih girer.
+- Fotoğraf ≤ 10 yıl: herkese açık pakette 7.1'e kadar kapalı.
 
 ## Bilinen engeller
-- `pnpm` PATH'te yok → `corepack pnpm`. Docker Desktop açık olmalı. WebSearch/WebFetch çalışmıyor.
-- Yedekteki fotoğraf ve ham dosyalar sabit bağlantıdır; disk arızasına karşı harici kopya şart (👤).
-- App Store'a bakılmadı.
+- `corepack pnpm`; Docker açık olmalı; WebSearch/WebFetch çalışmıyor. Next Windows'ta `__next.*` yollarını bozar (`scripts/web.mjs` düzeltir).
+- İkinci kaynak künyede yalnız onaylanan iddiadan görünür; birleşen 15 kişinin ikinci kaynağı henüz "Tek kaynak" sayılıyor.
+- JGK sunucusu 1 Aralık'ta 07:44'te 500 verdi; sonraki günlük koşuda kontrol et.
+- MSB okuyucusu gerçek sayfada denenmedi. App Store'a bakılmadı.

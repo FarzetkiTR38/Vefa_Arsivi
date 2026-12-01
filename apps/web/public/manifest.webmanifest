@@ -1,0 +1,10 @@
+{
+  "name": "Vefa Arşivi",
+  "short_name": "Vefa Arşivi",
+  "lang": "tr",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4f1ea",
+  "theme_color": "#f4f1ea",
+  "icons": [{ "src": "/simge.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

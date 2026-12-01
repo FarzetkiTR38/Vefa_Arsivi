@@ -12,9 +12,9 @@
     "lint": "eslint . --max-warnings 0",
     "typecheck": "tsc -p tsconfig.json",
     "test": "vitest run",
-    "check:ts": "prettier --check . && eslint . --max-warnings 0 && tsc -p tsconfig.json && tsc -p apps/panel/tsconfig.json --noEmit && vitest run",
+    "check:ts": "prettier --check . && eslint . --max-warnings 0 && tsc -p tsconfig.json && tsc -p apps/panel/tsconfig.json --noEmit && tsc -p apps/web/tsconfig.json --noEmit && vitest run",
     "check:py": "node scripts/check-py.mjs",
-    "check": "prettier --check . && eslint . --max-warnings 0 && tsc -p tsconfig.json && tsc -p apps/panel/tsconfig.json --noEmit && vitest run && node scripts/check-py.mjs",
+    "check": "prettier --check . && eslint . --max-warnings 0 && tsc -p tsconfig.json && tsc -p apps/panel/tsconfig.json --noEmit && tsc -p apps/web/tsconfig.json --noEmit && vitest run && node scripts/check-py.mjs",
     "sizinti": "node scripts/sizinti-tara.mjs --hepsi",
     "prepare": "git config core.hooksPath .githooks",
     "kur": "node scripts/kur.mjs",
@@ -34,7 +34,9 @@
     "db:olay": "node packages/db/src/komut.ts olay",
     "db:devredilen": "node packages/db/src/komut.ts devredilen",
     "paket": "node packages/bundle/src/komut.ts yerel",
-    "paket:acik": "node packages/bundle/src/komut.ts acik"
+    "paket:acik": "node packages/bundle/src/komut.ts acik",
+    "web:derle": "node scripts/web.mjs derle yerel",
+    "web": "node scripts/web.mjs sun"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

@@ -88,11 +88,18 @@ export async function eskiYorumlar(c: ClientBase): Promise<number> {
      select c.id from claim c join raw_record r on r.id = c.raw_record_id join raw_document d on d.id = r.document_id
      join source s on s.id = d.source_id and s.llm_allowed
      join son on son.source_id = d.source_id and son.source_key = r.source_key
-     where c.status = 'bekliyor' and son.parsed->'alanlar' is not null
+     where (c.status = 'bekliyor' or (c.status = 'kabul' and c.decided_by = 'claude')) and son.parsed->'alanlar' is not null
        and (son.parsed->'alanlar'->(c.field::text)) is distinct from c.value`,
   );
   await islem(c, "claude", async () => {
     for (const r of rows) await reddet(c, "claude", r.id);
+    // Adı insanca onaylanmamış kişinin adresi henüz kalıcı değildir; düzelen ada göre yeniden verilir.
+    await c.query(
+      `update person p set slug = null where p.status = 'taslak' and p.slug is not null
+       and exists (select 1 from claim c where c.person_id = p.id and c.field in ('ad', 'soyad') and c.id = any($1))
+       and not exists (select 1 from claim c where c.person_id = p.id and c.decided_by = 'sahip' and c.field in ('ad', 'soyad'))`,
+      [rows.map((r) => r.id)],
+    );
   });
   return rows.length;
 }

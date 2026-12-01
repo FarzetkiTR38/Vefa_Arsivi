@@ -10,6 +10,7 @@ import {
   islem,
   kabulEt,
   kararGeriAl,
+  katkiKapat,
   olayKabul,
   olayReddet,
   reddet,
@@ -85,3 +86,5 @@ export const medyaReddet = async (m: string, gizli: boolean): Promise<Sonuc> =>
 export const olayOnayla = async (o: string, baslik: string, ozet: string): Promise<Sonuc> =>
   yap([o], (c) => olayKabul(c, "sahip", o, baslik, ozet));
 export const olaySil = async (o: string): Promise<Sonuc> => yap([o], (c) => olayReddet(c, "sahip", o));
+export const talepKapat = async (id: string, kabul: boolean): Promise<Sonuc> =>
+  yap([id], (c) => katkiKapat(c, id, kabul));

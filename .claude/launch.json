@@ -12,6 +12,12 @@
       "runtimeExecutable": "node",
       "runtimeArgs": ["scripts/panel.mjs", "calistir"],
       "port": 3100
+    },
+    {
+      "name": "web",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["scripts/web.mjs", "sun"],
+      "port": 3200
     }
   ]
 }

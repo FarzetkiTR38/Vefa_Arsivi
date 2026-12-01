@@ -1,0 +1,19 @@
+{
+  "name": "@vefa/web",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/source-sans-3": "5.3.1",
+    "@fontsource-variable/source-serif-4": "5.3.1",
+    "@vefa/bundle": "workspace:*",
+    "@vefa/core": "workspace:*",
+    "@vefa/tokens": "workspace:*",
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.3"
+  }
+}

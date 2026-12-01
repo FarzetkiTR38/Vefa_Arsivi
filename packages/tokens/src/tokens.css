@@ -1,0 +1,29 @@
+/* packages/tokens/src/renk.ts dosyasından üretilir: node packages/tokens/src/uret.ts */
+:root {
+  color-scheme: light dark;
+  --zemin: #f4f1ea;
+  --yuzey: #fbf9f4;
+  --yazi: #26231e;
+  --soluk: #655e52;
+  --cizgi: #d8d1c3;
+  --al: #8a1a21;
+  --al-ustu: #fffaf5;
+  --tas: #e3ddd0;
+  --tas-yazi: #3a352d;
+  --tas-cizgi: #cbc3b2;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --zemin: #161513;
+    --yuzey: #1e1c19;
+    --yazi: #ece7dc;
+    --soluk: #a39b8c;
+    --cizgi: #37332c;
+    --al: #e58a8d;
+    --al-ustu: #1d0a0b;
+    --tas: #2a2722;
+    --tas-yazi: #d9d2c4;
+    --tas-cizgi: #3d382f;
+  }
+}

@@ -43,7 +43,9 @@ export function yerKisa(ham: string): string | null {
   if (!il) return null;
   const ilce = parcalar[1] ?? "";
   // İlçe yalnız tek/iki sözcüklü düz ad ise alınır; mahalle, köy, yol, sınır, kilometre değilse.
-  const duz = /^[\p{L}]+( [\p{L}]+)?$/u.test(ilce) && !ilBul(ilce);
+  // "Mlerkez" gibi yazım hatalı "Merkez" de ilçe sayılmaz.
+  const merkez = /^m[a-z]{0,2}e?rkez[a-z]*$/.test(anahtar(ilce));
+  const duz = !merkez && /^[\p{L}]+( [\p{L}]+)?$/u.test(ilce) && !ilBul(ilce);
   const yasak =
     /(^| )(mah|mahalle|mahallesi|koy|koyu|mevki|mevkii|yol|yolu|otoyolu|karayolu|km|sinir|siniri|sinirlari|bolge|bolgesi|alan|alani|dag|dagi|merkez|us|ussu)( |$)/;
   return duz && anahtar(ilce) && !yasak.test(anahtar(ilce)) ? `${adBicimi(ilce)}, ${il}` : il;

@@ -1,5 +1,6 @@
 """Kullanım:
   uv run python -m vefa_collector topla <kaynak|hepsi> [--prova]
+  uv run python -m vefa_collector yeniden <kaynak>   (son ham belgeyi ağsız yeniden ayrıştırır)
   uv run python -m vefa_collector msb [--prova]      (yalnız kullanıcı; Claude içinden çalışmaz)
   uv run python -m vefa_collector ekle <dosya.csv> --kaynak elle_x --kunye "Yazar, Eser, Yıl"
 
@@ -15,7 +16,7 @@ from typing import cast
 from vefa_collector.ag import Istemci, IzinYokError, KaynakHatasi
 from vefa_collector.depo import Depo, veri_dizini
 from vefa_collector.elle import CsvHatasi, ElleCsv
-from vefa_collector.hat import YapiBozuldu, calistir, denetle, rapor_yaz
+from vefa_collector.hat import HamdanOku, YapiBozuldu, calistir, denetle, rapor_yaz
 from vefa_collector.kaynaklar import ADAPTORLER
 from vefa_collector.msb import Msb, MsbHatasi
 from vefa_collector.sozlesme import Adaptor
@@ -72,6 +73,8 @@ def main() -> int:
     t = alt.add_parser("topla")
     t.add_argument("kaynak", choices=[*ADAPTORLER, "hepsi"])
     t.add_argument("--prova", action="store_true")
+    y = alt.add_parser("yeniden")
+    y.add_argument("kaynak", choices=list(ADAPTORLER))
     b = alt.add_parser("msb")
     b.add_argument("--prova", action="store_true")
     e = alt.add_parser("ekle")
@@ -81,6 +84,12 @@ def main() -> int:
     e.add_argument("--prova", action="store_true")
     a = p.parse_args()
 
+    if a.komut == "yeniden":
+        depo = Depo()
+        try:
+            return 0 if _agsiz(HamdanOku(ADAPTORLER[a.kaynak], depo, veri_dizini()), False) else 1
+        finally:
+            depo.kapat()
     if a.komut == "msb":
         return 0 if _agsiz(Msb(veri_dizini() / "gelen" / "msb"), a.prova) else 1
     if a.komut == "ekle":

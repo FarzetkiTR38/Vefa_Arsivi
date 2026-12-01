@@ -65,7 +65,7 @@ def jgk_sunucu(istekler: list[str], detay: dict[str, object], kimlik: str = "101
 
 DETAY: dict[str, object] = {
     "sgkod": 101,
-    "adi": "Örnek ",
+    "adi": "Örnek KİŞİ ",
     "soyadi": "KİŞİ",
     "rutbe": "J. Uzm.Çvş.",
     "olybrladi": "Uydurma Birlik",
@@ -110,6 +110,23 @@ def test_jgk_toplar_ve_ayristirir() -> None:
     }
     assert k.foto is not None
     assert (k.foto.govde, k.foto.tur) == (JPEG, "image/jpeg")
+
+
+@pytest.mark.parametrize(
+    ("adi", "soyadi", "ad"),
+    [
+        ("Örnek KİŞİ", "KİŞİ", "Örnek"),
+        ("Örnek", "KİŞİ", "Örnek"),
+        ("Ali Örnek İKİ SOYAD", "İKİ SOYAD", "Ali Örnek"),
+        ("KİŞİ KİŞİ", "KİŞİ", "KİŞİ"),
+        ("ÖnKİŞİ", "KİŞİ", "ÖnKİŞİ"),
+    ],
+)
+def test_jgk_ad_alanindaki_soyad_iki_kez_yazilmaz(adi: str, soyadi: str, ad: str) -> None:
+    govde = json.dumps([DETAY | {"adi": adi, "soyadi": soyadi, "resim": None}]).encode()
+    (k,) = Jgk().ayristir(Yanit("x", 200, "application/json", govde))
+    assert (k.alanlar["ad"], k.alanlar["soyad"]) == (ad, soyadi)
+    assert k.alintilar["ad"] == adi
 
 
 def test_jgk_ekranda_gosterilmeyen_alanlari_hic_saklamaz() -> None:

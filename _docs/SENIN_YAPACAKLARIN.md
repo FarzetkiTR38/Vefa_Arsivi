@@ -22,8 +22,13 @@ Claude'un yapamayacağı ya da senin kararın olan işler burada birikir. Proje 
 - [ ] **1.8 Günlük koşuyu zamanla** (isteğe bağlı). Docker Desktop → Settings → General → *Start Docker Desktop when you sign in*. Sonra Windows *Görev Zamanlayıcı* → *Temel Görev Oluştur* → her gün 12:00 → *Program başlat*: program `node`, bağımsız değişken `scripts/gunluk.mjs`, başlangıç yeri proje klasörü. Sonuç: `data/gunluk/`.
 
 ## Onay
-- [ ] **2.8 İlk 100 profili onayla** ve takıldığın yerleri yaz (2.9 buna göre yapılır).
-- [ ] **4.4 Tasarımı onayla.**
+- [ ] **2.8 Profilleri kendin onayla.** Claude 152 kaydı kurallara göre onayladı (`claude` adıyla, yalnız yerel). Herkese açık yayına **yalnız senin onayladıkların** girer.
+  1. Docker Desktop açık olsun. `corepack pnpm panel:derle`, sonra `corepack pnpm panel`
+  2. Tarayıcıda `http://127.0.0.1:3100`. Parola: proje klasöründeki `.env` dosyasında `PANEL_PASSWORD`.
+  3. *Eşleşme*: 78 aday (çoğu, Özel Harekât listesindeki tarihsiz kayıtla ana listedeki aynı isim). Emin olmadığını bekletebilirsin.
+  4. *Onay*: Enter = onayla ve sıradaki, S = atla. 590 kayıtta şehadet tarihi yok; kaynak bulununca eklenecek.
+  5. Takıldığın yerleri Claude'a yaz (2.9).
+- [ ] **4.4 Tasarıma bak** (devredilen onayla geçti): `corepack pnpm web:derle`, `corepack pnpm web` → `http://127.0.0.1:3200`. Beğenmediğini yaz, değiştirilir.
 - [ ] **6.5 Uygulamayı telefonda bir hafta kullan.**
 
 ## Yayın

@@ -47,7 +47,7 @@ class Jgk:
     kod = "jgk"
     kok = "https://vatandas.jandarma.gov.tr/"
     izinli_yollar = (_LISTE, _LISTE + "/Home/Sorgu")
-    surum = "jgk-1"
+    surum = "jgk-2"
     zorunlu = frozenset({"ad", "soyad", "kurum", "rutbe", "sehadet_tarihi"})
 
     def topla(self, istemci: Istemci) -> list[Yanit]:
@@ -78,6 +78,10 @@ class Jgk:
                 if deger := temizle(str(kisi.get(ham, ""))):
                     alanlar[alan] = deger
                     alintilar[alan] = deger
+            # Kaynağın "adi" alanı soyadı da içeriyor: "Örnek KİŞİ" + "KİŞİ".
+            ad, soyad = str(alanlar.get("ad", "")), str(alanlar.get("soyad", ""))
+            if soyad and ad.endswith(" " + soyad):
+                alanlar["ad"] = ad[: -len(soyad)].strip()
             # Detayda bu alanın başlığı açıkça "Şehadet Tarihi".
             ham_tarih = temizle(str(kisi.get("olmtrhstr", "")))
             if tarih := tarih_oku(ham_tarih, "sehadet"):

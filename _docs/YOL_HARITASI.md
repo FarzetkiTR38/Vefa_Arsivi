@@ -29,7 +29,7 @@ Her görev yaklaşık tek oturumluktur. `[ ]` yapılacak · `[x]` bitti · `[~]`
 - [x] **2.5 Olay ve yer editörü.** Aynı gün + yer için olay önerisi. *Bitti:* öneri onaylanınca kişiler olaya bağlanıyor.
 - [x] **2.6 Medya ekranı.** Sürükle-bırak, hak kaydı, 10 yıl hesabı, EXIF temizliği. *Bitti:* hak kaydı olmadan kaydedilemiyor.
 - [x] **2.7 Sağlık panosu.** Kaynak/yıl/kurum kapsamı, eksikler, çelişkiler, kıyas farkı. *Bitti:* sayılar SQL ile aynı.
-- [ ] 👤 **2.8** İlk 100 profili onayla; panelde takıldığın yerleri not et.
+- [~] 👤 **2.8** İlk 100 profili onayla; panelde takıldığın yerleri not et. *(Devredilen onay: 152 kayıt, yalnız yerel paket. Herkese açık paket için senin onayın gerekir.)*
 - [ ] **2.9** Notlara göre hızlandırma.
 
 ## Faz 3 — Yayın paketi
@@ -38,19 +38,19 @@ Her görev yaklaşık tek oturumluktur. `[ ]` yapılacak · `[x]` bitti · `[~]`
 - [x] **3.3 İmza, fark paketi, tombstone.** *Bitti:* kaldırılan kişi istemciden silinir.
 
 ## Faz 4 — Tasarım dili
-- [ ] **4.1 Tasarım değişkenleri.** Renk, tipografi, boşluk, açık/koyu; `packages/tokens`.
-- [ ] **4.2 Künye levhası.** Fotoğrafsız profil görseli (deterministik SVG). *Bitti:* uzun ad ve Türkçe harfler taşmıyor.
-- [ ] **4.3 Ana ekran taslakları.** Bugün, Zaman Nehri, Profil, Künye, Sükût — tıklanabilir.
-- [ ] 👤 **4.4** Tasarımı onayla.
+- [x] **4.1 Tasarım değişkenleri.** Renk, tipografi, boşluk, açık/koyu; `packages/tokens`.
+- [x] **4.2 Künye levhası.** Fotoğrafsız profil görseli (deterministik SVG). *Bitti:* uzun ad ve Türkçe harfler taşmıyor.
+- [x] **4.3 Ana ekran taslakları.** Bugün, Zaman Nehri, Profil, Künye, Sükût — tıklanabilir.
+- [x] 👤 **4.4** Tasarımı onayla. *(1 Aralık 2026: devredildi, Claude ekran görüntüleriyle onayladı; itirazın olursa yeniden açılır.)*
 
 ## Faz 5 — Web
-- [ ] **5.1** Bugün (366 Gün) + Zaman Nehri. *Bitti:* 7.000 uydurma kayıtta akıcı; 29 Şubat doğru.
-- [ ] **5.2** Profil + Künye + olay sayfası + bağımsızlık ibaresi. *Bitti:* her alandan kaynağına ulaşılıyor.
-- [ ] **5.3** Arama ve filtre (il, kurum, rütbe, yıl, dönem). *Bitti:* İ/ı ve aksansız arama testli.
-- [ ] **5.4** Emanet (cihazda) + Sükût. *Bitti:* ağ isteği üretmiyor.
-- [ ] **5.5** Düzelt / Belge gönder / Kaldırılsın (localde panele düşer). *Bitti:* talep panelde görünüyor, ek güvenli saklanıyor.
-- [ ] **5.6** Hakkında, yöntem, kaynaklar, gizlilik, KVKK aydınlatma metni taslağı.
-- [ ] **5.7** Erişilebilirlik, SEO, paylaşım görseli, PWA. *Bitti:* Lighthouse ≥ 95, klavye ve ekran okuyucu turu.
+- [x] **5.1** Bugün (366 Gün) + Zaman Nehri. *Bitti:* 7.000 uydurma kayıtta akıcı; 29 Şubat doğru.
+- [x] **5.2** Profil + Künye + olay sayfası + bağımsızlık ibaresi. *Bitti:* her alandan kaynağına ulaşılıyor.
+- [x] **5.3** Arama ve filtre (il, kurum, rütbe, yıl, dönem). *Bitti:* İ/ı ve aksansız arama testli.
+- [x] **5.4** Emanet (cihazda) + Sükût. *Bitti:* ağ isteği üretmiyor.
+- [x] **5.5** Düzelt / Belge gönder / Kaldırılsın (localde panele düşer). *Bitti:* talep panelde görünüyor, ek güvenli saklanıyor.
+- [x] **5.6** Hakkında, yöntem, kaynaklar, gizlilik, KVKK aydınlatma metni taslağı.
+- [~] **5.7** Erişilebilirlik, SEO, paylaşım görseli, PWA. *Bitti:* Lighthouse ≥ 95, klavye ve ekran okuyucu turu. *(axe WCAG 2.2 AA temiz. Kalan: Lighthouse, ekran okuyucu turu, paylaşım görseli, çevrimdışı PWA, herkese açık SEO.)*
 
 ## Faz 6 — Mobil (Android önce)
 - [ ] **6.1** Expo iskeleti, paket indirme + imza doğrulama, çevrimdışı. *Bitti:* uçak modunda açılır.

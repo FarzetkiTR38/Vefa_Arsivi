@@ -8,7 +8,7 @@ import pytest
 from tests.test_hat import SahteAdaptor, kayit
 from vefa_collector.ag import Istemci
 from vefa_collector.depo import Depo
-from vefa_collector.hat import calistir
+from vefa_collector.hat import HamdanOku, YapiBozuldu, calistir
 from vefa_collector.sozlesme import Foto, Kayit
 
 pytestmark = pytest.mark.db
@@ -51,6 +51,18 @@ def test_ucdan_uca_yazar_ve_tekrarda_kopyalamaz(depo: Depo, tmp_path: Path) -> N
     assert satirlar == (2, 4, 4)
     medya = depo._b.execute("select rights_basis, attribution, status, publish_after from media").fetchall()
     assert medya == [("resmi_kaynakli", "Sahil Güvenlik Komutanlığı", "bekliyor", None)]
+
+
+def test_hamdan_yeniden_okur_ve_bozuk_dosyayi_reddeder(depo: Depo, tmp_path: Path) -> None:
+    kos([Kayit("ham-a", {"ad": "Örnek KİŞİ"})], depo, tmp_path)
+    duzeltilmis = TestAdaptor([Kayit("ham-a", {"ad": "Örnek"})])
+    duzeltilmis.surum = "2"
+    r = calistir(HamdanOku(duzeltilmis, depo, tmp_path), cast(Istemci, None), depo, tmp_path)
+    assert (r.yeni, r.degisen, r.iddia) == (0, 1, 1)
+    for p in (tmp_path / "raw/sgk").rglob("*.html"):
+        p.write_bytes(b"oynanmis")
+    with pytest.raises(YapiBozuldu, match="özeti tutmuyor"):
+        calistir(HamdanOku(duzeltilmis, depo, tmp_path), cast(Istemci, None), depo, tmp_path)
 
 
 def test_hata_olursa_hicbir_sey_kalmaz(depo: Depo, tmp_path: Path) -> None:

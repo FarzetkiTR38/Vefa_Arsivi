@@ -153,5 +153,28 @@ def calistir(adaptor: Adaptor, istemci: Istemci, depo: Depo, veri: Path) -> Rapo
     )
 
 
+class HamdanOku:
+    """Son alınan ham belgeyi ağa çıkmadan, güncel ayrıştırıcıyla yeniden okur."""
+
+    def __init__(self, asil: Adaptor, depo: Depo, veri: Path) -> None:
+        self.kod, self.kok, self.surum, self.zorunlu = asil.kod, asil.kok, asil.surum, asil.zorunlu
+        self.izinli_yollar = ()
+        self._asil, self._depo, self._veri = asil, depo, veri
+
+    def topla(self, istemci: Istemci) -> list[Yanit]:
+        yanitlar = []
+        for url, yol, sha, tur in self._depo.son_belgeler(self.kod):
+            govde = (self._veri / yol).read_bytes()
+            if hashlib.sha256(govde).hexdigest() != sha:
+                raise YapiBozuldu("ham dosya özeti tutmuyor")
+            yanitlar.append(Yanit(url, 200, tur, govde))
+        if not yanitlar:
+            raise YapiBozuldu("ham belge yok")
+        return yanitlar
+
+    def ayristir(self, yanit: Yanit) -> list[Kayit]:
+        return self._asil.ayristir(yanit)
+
+
 def rapor_yaz(r: Rapor) -> str:
     return " ".join(f"{a}={d}" for a, d in asdict(r).items())

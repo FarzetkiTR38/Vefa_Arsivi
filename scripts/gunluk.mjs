@@ -20,7 +20,9 @@ const yaz = (s) => {
 function kos(ad, komut, args, cwd = kok) {
   const s = spawnSync(komut, args, { cwd, encoding: "utf8", windowsHide: true, timeout: 3 * 3600e3 });
   const cikti = `${s.stdout ?? ""}${s.stderr ?? ""}`;
-  for (const satir of cikti.split(/\r?\n/).filter((l) => /^(kaynak=|Yedek|Geri yükleme|HATA)/.test(l)))
+  for (const satir of cikti
+    .split(/\r?\n/)
+    .filter((l) => /^(kaynak=|Yedek|Geri yükleme|temizlik|HATA)/.test(l)))
     yaz(satir);
   if (s.status !== 0) yaz(`BAŞARISIZ ${ad} (çıkış ${s.status ?? s.error?.code})`);
   return s.status === 0;
@@ -34,6 +36,7 @@ function calistir() {
     ["run", "--locked", "python", "-m", "vefa_collector", "topla", "hepsi"],
     join(kok, "services", "collector"),
   );
+  kos("temizlik", process.execPath, ["packages/db/src/komut.ts", "temizlik"]);
   // Bir kaynak bozulsa da diğerlerinden gelen veri yedeklenir.
   const yedek = kos("yedek", process.execPath, ["scripts/yedek.mjs", "al"]);
   return topla && yedek;

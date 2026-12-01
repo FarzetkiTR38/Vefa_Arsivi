@@ -6,7 +6,7 @@ import { adGuvenli, ayniKisi, devredilenOnay, karar } from "./devredilen.ts";
 import { eslestir } from "./eslestir.ts";
 import { sifirla } from "./goc.ts";
 import { olayOner } from "./olay.ts";
-import { adayReddet, islem, reddet } from "./onay.ts";
+import { adayReddet, islem, kabulEt, reddet, yayinla } from "./onay.ts";
 import { TEST_DB, baglantiAyari } from "./ortam.ts";
 
 const t = (deger: string, tur: Tarih["tur"] = "sehadet"): Tarih => ({
@@ -238,6 +238,26 @@ describe("uçtan uca", () => {
       yayinlanan: 0,
       bekleyen: { "eşleşme kararı bekliyor": 2 },
     });
+  });
+
+  test("ayrıştırıcı düzelince kendi onayını geri çeker, adresi yeniler; insan onayına dokunmaz", async () => {
+    const k = await kisi("jgk", { ...TAM, ad: "Örnek KİŞİ" }, "cift");
+    await devredilenOnay(c);
+    const slug = async () => (await satir("select slug from person where id = $1", [k]))[0]?.slug;
+    expect(await slug()).toBe("ornek-kisi-kisi-2016");
+    await kisi("jgk", TAM, "cift", k);
+    expect(await devredilenOnay(c)).toMatchObject({ eskiYorum: 1, yayinlanan: 1 });
+    expect(await slug()).toBe("ornek-kisi-2016");
+
+    const h = await kisi("jgk", { ...TAM, ad: "Elle KİŞİ", sehadet_tarihi: t("2017-01-01") }, "elle");
+    const i = await satir("select id, field::text as f from claim where person_id = $1", [h]);
+    await islem(c, "sahip", async () => {
+      for (const x of i) await kabulEt(c, "sahip", String(x.id));
+      await yayinla(c, h);
+    });
+    await kisi("jgk", { ...TAM, ad: "Elle", sehadet_tarihi: t("2017-01-01") }, "elle", h);
+    expect(await devredilenOnay(c)).toMatchObject({ eskiYorum: 0 });
+    expect(await durum(h)).toBe("yayinda");
   });
 
   test("ayrıştırıcının eski yorumu reddedilir; güncel olan ve başka kaynağınki kalır", async () => {

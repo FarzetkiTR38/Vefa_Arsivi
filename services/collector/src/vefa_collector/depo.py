@@ -88,6 +88,17 @@ class Depo:
             kod,
         )
 
+    def son_belgeler(self, kod: str) -> list[tuple[str, str, str, str]]:
+        """Bu kaynağın en son aldığı belge (adres, yol, özet, tür)."""
+        satirlar = self._b.execute(
+            """select d.url, d.path, d.sha256, d.content_type from raw_document d
+               join source s on s.id = d.source_id
+               where s.code = %s and d.path is not null and d.url is not null
+               order by d.fetched_at desc, d.id desc limit 1""",
+            (kod,),
+        ).fetchall()
+        return [(str(u), str(p), str(h), str(t)) for u, p, h, t in satirlar]
+
     def kaydet(self, adaptor: Adaptor, belge: UUID, k: Kayit) -> Sonuc:
         kisi = self._kisi(adaptor.kod, k.anahtar)
         yeni = kisi is None

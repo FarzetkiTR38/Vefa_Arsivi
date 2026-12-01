@@ -5,3 +5,4 @@ pnpm-lock.yaml
 packages/db/drizzle/
 # Belgeler elle biçimlendirilir (tablolar, şemalar)
 *.md
+packages/tokens/src/tokens.css

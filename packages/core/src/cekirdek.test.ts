@@ -142,6 +142,7 @@ describe("sözlük", () => {
     ["Ankara - Konya", "Ankara"],
     ["HAKKÂRİ-ÇUKURCA", "Çukurca, Hakkari"],
     ["SİİRT-ÖRNEK DAĞI-KUZEYİ", "Siirt"],
+    ["ŞIRNAK-MLERKEZ-KÖY", "Şırnak"],
     ["IRAK KUZEYİ", null],
     ["", null],
   ])("yayındaki yer %s → %s", (ham, beklenen) => {

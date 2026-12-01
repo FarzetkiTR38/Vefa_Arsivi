@@ -19,6 +19,7 @@ export default async function Yerlesim({ children }: { children: React.ReactNode
               <Link href="/eslesme">Eşleşme</Link>
               <Link href="/olaylar">Olaylar</Link>
               <Link href="/medya">Fotoğraf</Link>
+              <Link href="/talepler">Talepler</Link>
             </nav>
             <form action={cikis}>
               <button>Çıkış</button>
